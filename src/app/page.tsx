@@ -55,7 +55,7 @@ export default function Home() {
 
       <section
         id="home"
-        className="flex min-h-[620px] scroll-mt-40 items-center bg-cover bg-center px-6 py-20 text-white"
+        className="flex min-h-[500px] scroll-mt-28 items-center bg-cover bg-center px-6 py-14 text-white md:min-h-[570px] md:py-20"
         style={{
           backgroundImage:
             "linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.30)), url('https://images.unsplash.com/photo-1778166166419-792a411e197c?auto=format&fit=crop&w=2000&q=85')",
@@ -99,7 +99,7 @@ export default function Home() {
 
       <section
         id="services"
-        className="scroll-mt-40 bg-[#f7f7f7] px-6 py-20"
+        className="scroll-mt-28 bg-[#f7f7f7] px-6 py-16 md:py-20"
       >
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
@@ -119,7 +119,7 @@ export default function Home() {
               <article
                 id={service.id}
                 key={service.id}
-                className="scroll-mt-40 border-t-4 border-[#d4af37] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                className="scroll-mt-28 border-t-4 border-[#d4af37] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <h3 className="text-2xl font-bold">
                   {service.title}
@@ -145,7 +145,7 @@ export default function Home() {
 
       <section
         id="about"
-        className="scroll-mt-40 px-6 py-20"
+        className="scroll-mt-28 px-6 py-20"
       >
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
 
@@ -206,6 +206,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Leadership />
+
       <section className="bg-[#121110] px-6 py-20 text-white">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-center text-3xl font-bold md:text-4xl">
@@ -236,7 +238,7 @@ export default function Home() {
 
       <section
         id="contact"
-        className="scroll-mt-40 bg-[#f5f3ee] px-6 py-20 text-center"
+        className="scroll-mt-28 bg-[#f5f3ee] px-6 py-20 text-center"
       >
         <h2 className="text-3xl font-bold md:text-5xl">
           Let's Build Your Future Together
@@ -255,7 +257,6 @@ export default function Home() {
         </a>
       </section>
 
-      <Leadership />
       <Footer />
 
     </main>

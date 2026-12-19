@@ -1,3 +1,5 @@
+import SiteNavigation from "./site-navigation";
+import { projects } from "./project-data";
 import { SocialLinks } from "./social-links";
 
 import Image from "next/image";
@@ -26,27 +28,18 @@ export function Header() {
   return (
     <>
       <div className="border-b border-[#d4af37]/40 bg-[#0b0b0b] px-5 py-3 text-sm text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
           <a href="tel:+92515426606">+92 51 5426606</a>
-          <span>Bahria Town Phase 7, Rawalpindi</span>
+          <span className="hidden md:inline">Bahria Town Phase 7, Rawalpindi</span>
           <SocialLinks compact />
         </div>
       </div>
-      <header className="relative z-50 bg-[#121110] text-white shadow-lg lg:sticky lg:top-0">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-2">
+      <header className="sticky top-0 z-50 bg-[#121110] text-white shadow-lg">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 md:px-6">
           <Link href="/">
-            <Image src="/logo.jpg" alt="Meer Sons Group of Companies" width={1448} height={1086} className="h-auto w-40" priority />
+            <Image src="/logo.jpg" alt="Meer Sons Group of Companies" width={1448} height={1086} className="h-auto w-28 shrink-0 md:w-36" priority />
           </Link>
-          <nav className="flex flex-wrap items-center gap-x-5 gap-y-3 pb-3 text-sm font-semibold lg:pb-0">
-            {menu.map(item => (
-              <Link key={item.href} href={item.href} className="hover:text-[#d4af37]">
-                {item.label}
-              </Link>
-            ))}
-            <Link href="/contact" className="rounded-sm bg-[#d4af37] px-5 py-3 font-bold text-black">
-              Contact Us
-            </Link>
-          </nav>
+          <SiteNavigation menu={menu} services={serviceLinks} projectLinks={projects.filter(p => !p.restricted).map(p => ({href: "/projects/" + p.slug, label: p.name}))} />
         </div>
       </header>
     </>
@@ -56,7 +49,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="bg-[#0b0b0b] px-6 py-12 text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Image src="/logo.jpg" alt="Meer Sons Group" width={1448} height={1086} className="h-auto w-44" />
           <p className="text-sm leading-relaxed text-gray-400">Real estate, construction, development and e-commerce solutions.</p>
