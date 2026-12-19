@@ -1,3 +1,4 @@
+import { SocialLinks } from "../social-links";
 
 import { Header, Footer } from "../site-chrome";
 import InquiryForm from "./inquiry-form";
@@ -25,10 +26,10 @@ export default function ContactPage() {
             Office No. 13, 1st Floor, Plaza No. 6, Bahria Expressway,
             Wallayat Complex, Phase 7, Bahria Town, Rawalpindi/Islamabad, Pakistan.
           </p>
-          <a href="https://www.google.com/maps/search/?api=1&query=Wallayat+Complex+Bahria+Town+Phase+7+Rawalpindi" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block underline">
-            Search office address on Google Maps
-          </a>
-          <h3 className="mt-8 text-xl font-bold">Contact Numbers</h3>
+          
+          <h3 className="mt-8 text-xl font-bold">Follow Us</h3>
+        <div className="mt-4"><SocialLinks /></div>
+        <h3 className="mt-8 text-xl font-bold">Contact Numbers</h3>
           <div className="mt-5 flex flex-col gap-3 text-lg">
             <a href="tel:+92515426606">Office: 051-5426606</a>
             <a href="tel:+923333339707">0333 3339707</a>

@@ -1,3 +1,5 @@
+import { Leadership } from "./leadership";
+import { Tribute } from "./tribute";
 
 import Link from "next/link";
 import { Header, Footer, serviceLinks } from "./site-chrome";
@@ -9,6 +11,7 @@ type PageData = {
   sections: { title: string; text: string }[];
   video?: boolean;
   services?: boolean;
+  leadership?: boolean;
 };
 
 export default function ContentPage({ data }: { data: PageData }) {
@@ -56,6 +59,7 @@ export default function ContentPage({ data }: { data: PageData }) {
           </section>
         )}
       </main>
+      {data.leadership && <><Leadership /><Tribute /></>}
 
       <section className="bg-[#f5f3ee] px-6 py-16 text-center">
         <h2 className="text-3xl font-bold">Connect With Our Team</h2>

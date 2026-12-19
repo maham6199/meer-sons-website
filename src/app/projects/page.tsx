@@ -19,7 +19,7 @@ export default function ProjectsPage() {
           </p>
         </div>
       </section>
-      <ProjectCards />
+      <ProjectCards showInformationNotice />
       <Footer />
     </div>
   );

@@ -1,3 +1,4 @@
+import { SocialLinks } from "./social-links";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -28,6 +29,7 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2">
           <a href="tel:+92515426606">+92 51 5426606</a>
           <span>Bahria Town Phase 7, Rawalpindi</span>
+          <SocialLinks compact />
         </div>
       </div>
       <header className="relative z-50 bg-[#121110] text-white shadow-lg lg:sticky lg:top-0">
@@ -58,6 +60,7 @@ export function Footer() {
         <div>
           <Image src="/logo.jpg" alt="Meer Sons Group" width={1448} height={1086} className="h-auto w-44" />
           <p className="text-sm leading-relaxed text-gray-400">Real estate, construction, development and e-commerce solutions.</p>
+          <div className="mt-5"><SocialLinks /></div>
         </div>
         <div>
           <h3 className="mb-5 text-xl font-bold text-[#d4af37]">Quick Links</h3>
@@ -74,7 +77,12 @@ export function Footer() {
         <div>
           <h3 className="mb-5 text-xl font-bold text-[#d4af37]">Contact Us</h3>
           <p className="text-gray-300">Office No. 13, 1st Floor, Plaza No. 6, Wallayat Complex, Bahria Expressway, Phase 7, Bahria Town, Rawalpindi/Islamabad, Pakistan</p>
-          <a href="tel:+92515426606" className="mt-4 block text-[#eac568]">+92 51 5426606</a>
+          <div className="mt-4 flex flex-col gap-2 text-[#eac568]">
+          <a href="tel:+92515426606">051-5426606</a>
+          <a href="tel:+923333339707">0333 3339707</a>
+          <a href="tel:+923334004449">0333 4004449</a>
+          <a href="tel:+923452519696">0345 2519696</a>
+        </div>
         </div>
       </div>
       <div className="mx-auto mt-10 max-w-7xl border-t border-gray-800 pt-6 text-center text-sm text-gray-400">

@@ -1,4 +1,5 @@
-import ContentPage from "../content-page";\n
+import ContentPage from "../content-page";
+
 
 export const metadata = {
   "title": "About Us | Meer Sons Group of Companies",
@@ -31,6 +32,7 @@ export default function Page() {
       "text": "Integrity, transparency, commitment, quality and client satisfaction are central to our approach."
     }
   ],
-  "video": true
+  "video": true,
+  "leadership": true
 }} />;
 }
