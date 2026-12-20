@@ -1,29 +1,16 @@
+import PageHero from "./page-hero";
 import Link from "next/link";
 import { Header, Footer } from "./site-chrome";
 import type { Project } from "./project-data";
 
 export default function ProjectDetail({ project }: { project: Project }) {
   return (
-    <div className="min-h-screen bg-white text-[#171717]">
+    <div className="meer-page">
       <Header />
-      <section className="bg-gradient-to-br from-[#121110] via-[#211c14] to-[#382d17] px-6 py-16 text-white md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-sm text-[#eac568]"><Link href="/">Home</Link> / <Link href="/projects">Projects</Link></p>
-          <h1 className="mt-6 max-w-4xl text-4xl font-bold md:text-6xl">{project.name}</h1>
-          <p className="mt-5 text-lg text-[#eac568]">{project.location}</p>
-          <p className="mt-4 max-w-2xl leading-relaxed text-gray-300">{project.description}</p>
-        </div>
-      </section>
-      <main className="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <PageHero title={project.name} heading={project.name} intro={project.description} location={project.location} visual={project.restricted ? "blog" : "development"} projectPosition={project.restricted ? undefined : project.position} parent={{href:"/projects",label:"Projects"}} />
+      <main className="meer-project-detail-main mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <article className="min-w-0 space-y-10">
-          {!project.restricted && (
-            <figure className="max-w-lg overflow-hidden rounded-xl border border-gray-200">
-              <div role="img" aria-label="Architectural illustration, not actual project photograph" className="aspect-square bg-no-repeat"
-                style={{backgroundImage:"url('/project-visuals.png')", backgroundSize:"300% 200%", backgroundPosition:project.position}} />
-              <figcaption className="bg-gray-50 px-4 py-3 text-xs text-gray-600">Architectural illustration, not an actual project photograph.</figcaption>
-            </figure>
-          )}
-          <section>
+          <section data-reveal="">
             <h2 className="text-3xl font-bold">Project Overview</h2>
             <p className="mt-4 text-lg leading-relaxed text-gray-700">{project.description}</p>
             <dl className="mt-6 grid gap-5 rounded-lg bg-[#f7f6f2] p-6 sm:grid-cols-2">
@@ -42,17 +29,17 @@ export default function ProjectDetail({ project }: { project: Project }) {
           </section>
           {!project.restricted && (
             <>
-              <section>
+              <section data-reveal="">
                 <h2 className="text-3xl font-bold">Property Types & Sizes</h2>
                 <p className="mt-4 leading-relaxed text-gray-700">{project.sizeInfo}</p>
               </section>
-              <section>
+              <section data-reveal="">
                 <h2 className="text-3xl font-bold">Project Highlights</h2>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                   {project.features.map(feature => <li key={feature} className="rounded border border-[#d4af37]/25 bg-[#f7f6f2] p-4 font-medium">{feature}</li>)}
                 </ul>
               </section>
-              <section>
+              <section data-reveal="">
                 <h2 className="text-3xl font-bold">Market Rates & Payment Plans</h2>
                 <p className="mt-4 leading-relaxed text-gray-700">{project.market}</p>
                 <div className="mt-4 flex flex-col gap-2">
@@ -60,7 +47,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-gray-600">Payment plans, availability, fees and transaction conditions must be checked for the individual property. Published examples may change or expire.</p>
               </section>
-              <section>
+              <section data-reveal="">
                 <h2 className="text-3xl font-bold">Frequently Asked Questions</h2>
                 {[
                   ["What assistance does Meer Sons provide?", "Meer Sons provides real estate consultation and property sale, purchase and rental services. Project information is not a claim of ownership, development or authorized dealership."],

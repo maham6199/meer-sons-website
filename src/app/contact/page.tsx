@@ -1,3 +1,4 @@
+import PageHero from "../page-hero";
 import { SocialLinks } from "../social-links";
 
 import { Header, Footer } from "../site-chrome";
@@ -12,13 +13,8 @@ export default function ContactPage() {
   return (
     <div>
       <Header />
-      <section className="bg-[#121110] px-6 py-24 text-white">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-5xl font-bold">Contact Us</h1>
-          <p className="mt-5 text-lg text-gray-300">Let us discuss your property and business requirements.</p>
-        </div>
-      </section>
-      <main className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2">
+      <PageHero title={"Contact Us"} heading={"Contact Us"} intro={"Let us discuss your property and business requirements."} visual="contact" />
+      <main className="meer-contact-main mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2">
         <div>
           <h2 className="text-3xl font-bold">Get in Touch</h2>
           <p className="mt-6 font-bold text-[#916b15]">HEAD OFFICE</p>
@@ -40,7 +36,7 @@ export default function ContactPage() {
             Chat on WhatsApp
           </a>
         </div>
-        <div className="border-t-4 border-[#d4af37] bg-[#f7f7f7] p-8 shadow-lg">
+        <div className="border border-[#e0d2b5] bg-[#f7f1e4] p-6 shadow-sm md:p-8">
           <h2 className="mb-7 text-3xl font-bold">Send an Inquiry</h2>
           <InquiryForm />
         </div>

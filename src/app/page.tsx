@@ -1,6 +1,9 @@
+import Link from "next/link";
+import CinematicHero from "./cinematic-hero";
 import { ProjectCards } from "./project-cards";
 import { Leadership } from "./leadership";
 import { Header, Footer } from "./site-chrome";
+import ServiceGallery from "./service-gallery";
 
 export const metadata = {
   title: "Meer Sons Group of Companies | Real Estate & Construction",
@@ -8,257 +11,43 @@ export const metadata = {
   alternates: { canonical: "https://meersonsgroupofcompanies.com/" },
 };
 
-const services = [
-  {
-    id: "real-estate",
-    title: "Real Estate",
-    description:
-      "Professional real estate services in Islamabad and Rawalpindi for residential and commercial property requirements.",
-  },
-  {
-    id: "construction",
-    title: "Construction",
-    description:
-      "Construction solutions focused on quality, functionality and long-term value for residential and commercial developments.",
-  },
-  {
-    id: "development",
-    title: "Development Projects",
-    description:
-      "Property development solutions designed to support modern living and sustainable business growth.",
-  },
-  {
-    id: "sale-purchase",
-    title: "Property Sale & Purchase",
-    description:
-      "Personalized assistance for buyers and sellers seeking suitable residential and commercial properties.",
-  },
-  {
-    id: "rental",
-    title: "Property Rental Services",
-    description:
-      "Rental assistance for property owners, tenants and businesses across Islamabad and Rawalpindi.",
-  },
-  {
-    id: "e-commerce",
-    title: "E-Commerce",
-    description:
-      "Modern digital commerce and business solutions designed to support evolving market requirements.",
-  },
-];
-
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-white text-[#171717]">
-
-      <Header />
-
-      <section
-        id="home"
-        className="flex min-h-[500px] scroll-mt-28 items-center bg-cover bg-center px-6 py-14 text-white md:min-h-[570px] md:py-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.30)), url('https://images.unsplash.com/photo-1778166166419-792a411e197c?auto=format&fit=crop&w=2000&q=85')",
-        }}
-      >
-        <div className="mx-auto w-full max-w-7xl">
-          <p className="mb-5 font-semibold tracking-widest text-[#eac568]">
-            MEER SONS GROUP OF COMPANIES — EST. 2017
-          </p>
-
-          <h1 className="max-w-5xl text-4xl font-bold leading-tight md:text-7xl">
-            Building Your Future.
-            <span className="block text-[#eac568]">
-              Creating Lasting Value.
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-200">
-            Professional real estate, construction, property
-            development and e-commerce solutions in Islamabad
-            and Rawalpindi.
-          </p>
-
-          <div className="mt-9 flex flex-wrap gap-4">
-            <a
-              href="/services"
-              className="rounded-sm bg-[#d4af37] px-7 py-4 font-bold text-black hover:bg-[#edcc75]"
-            >
-              Explore Our Services
-            </a>
-
-            <a
-              href="/contact"
-              className="rounded-sm border border-white px-7 py-4 font-bold hover:bg-white hover:text-black"
-            >
-              Contact Our Team
-            </a>
-          </div>
+  return <div className="meer-page">
+    <Header />
+    <main>
+      <CinematicHero />
+      <section className="meer-highlights">
+        <div className="meer-container meer-highlights-grid">
+          <div><strong>2017</strong><span>Established</span></div>
+          <div><strong>Twin Cities</strong><span>Islamabad & Rawalpindi</span></div>
+          <div><strong>6 Services</strong><span>Diversified business solutions</span></div>
         </div>
       </section>
-
-      <section
-        id="services"
-        className="scroll-mt-28 bg-[#f7f7f7] px-6 py-16 md:py-20"
-      >
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold md:text-5xl">
-              Our Core Business Services
-            </h2>
-            <div className="mx-auto mt-5 h-1 w-20 bg-[#d4af37]" />
-
-            <p className="mx-auto mt-6 max-w-2xl text-gray-600">
-              Integrated property, construction and business
-              solutions for individuals, investors and organizations.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <article
-                id={service.id}
-                key={service.id}
-                className="scroll-mt-28 border-t-4 border-[#d4af37] bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <h3 className="text-2xl font-bold">
-                  {service.title}
-                </h3>
-
-                <p className="mt-4 leading-relaxed text-gray-600">
-                  {service.description}
-                </p>
-
-                <a
-                  href={service.id === "development" ? "/development-projects" : service.id === "sale-purchase" ? "/property-sale-purchase" : service.id === "rental" ? "/property-rental" : "/" + service.id}
-                  className="mt-6 inline-block font-semibold text-[#916b15]"
-                >
-                  Explore Service →
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <ProjectCards />
-
-      <section
-        id="about"
-        className="scroll-mt-28 px-6 py-20"
-      >
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-
-          <div>
-            <p className="mb-4 font-bold tracking-widest text-[#916b15]">
-              ABOUT OUR COMPANY
-            </p>
-
-            <h2 className="text-3xl font-bold leading-tight md:text-5xl">
-              Your Partner in Property,
-              Development & Business Growth
-            </h2>
-
-            <div className="mt-5 h-1 w-20 bg-[#d4af37]" />
-
-            <p className="mt-6 text-lg leading-relaxed text-gray-600">
-              Established in 2017, Meer Sons Group of Companies
-              Pvt. Ltd. offers diversified solutions across real
-              estate, construction, property development and
-              e-commerce.
-            </p>
-
-            <p className="mt-4 leading-relaxed text-gray-600">
-              We focus on professional service, responsible
-              business practices, quality and long-term client
-              relationships.
-            </p>
-
-            <a
-              href="/contact"
-              className="mt-8 inline-block rounded-sm bg-[#121110] px-7 py-4 font-bold text-white"
-            >
-              Connect With Us
-            </a>
+      <section className="meer-container meer-section">
+        <div className="meer-section-heading" data-reveal=""><div><div className="meer-rule" /><h2>Our expertise</h2><p>Integrated solutions for property, development and business requirements.</p></div><Link href="/services" className="meer-inline-link">View all services <span aria-hidden="true">↗</span></Link></div>
+        <ServiceGallery />
+      </section>
+      <section className="meer-about-section">
+        <div className="meer-container meer-about-grid" data-reveal="">
+          <div className="meer-brand-video">
+            <video controls playsInline preload="metadata" poster="/logo.jpg" src="/brand-landscape.mp4" className="hidden aspect-video w-full object-contain md:block" />
+            <video controls playsInline preload="metadata" poster="/logo.jpg" src="/brand-vertical.mp4" className="mx-auto max-h-[480px] w-full object-contain md:hidden" />
           </div>
-
-          <div className="overflow-hidden rounded-lg bg-[#121110] shadow-xl">
-
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster="/logo.jpg"
-              className="hidden aspect-video w-full object-contain md:block"
-              src="/brand-landscape.mp4"
-            />
-
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster="/logo.jpg"
-              className="mx-auto aspect-[9/16] max-h-[550px] w-full object-contain md:hidden"
-              src="/brand-vertical.mp4"
-            />
-
-          </div>
+          <div className="meer-about-copy"><div className="meer-rule" /><p className="meer-eyebrow">ABOUT MEER SONS</p><h2>A diversified group. A shared vision for growth.</h2><p>Established in 2017, Meer Sons Group of Companies Pvt. Ltd. provides real estate, construction, property development and e-commerce services.</p><p>We focus on professional service, responsible business practices, quality and long-term client relationships.</p><Link href="/about" className="meer-button meer-button-gold">Discover our company <span aria-hidden="true">↗</span></Link></div>
         </div>
       </section>
-
       <Leadership />
-
-      <section className="bg-[#121110] px-6 py-20 text-white">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="text-center text-3xl font-bold md:text-4xl">
-            Why Choose Meer Sons Group?
-          </h2>
-
-          <div className="mx-auto mt-5 h-1 w-20 bg-[#d4af37]" />
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              "Established in 2017",
-              "Diversified Business Services",
-              "Client-Focused Approach",
-              "Commitment to Quality",
-            ].map((value) => (
-              <div
-                key={value}
-                className="border border-[#d4af37]/40 p-7 text-center"
-              >
-                <h3 className="font-semibold text-[#eac568]">
-                  {value}
-                </h3>
-              </div>
-            ))}
-          </div>
-        </div>
+      <section className="meer-container meer-section">
+        <div className="meer-section-heading" data-reveal=""><div><div className="meer-rule" /><h2>Why choose Meer Sons?</h2></div></div>
+        <div className="meer-values-grid">{[
+          ["Client-focused approach","Personalized consultation and communication."],
+          ["Diversified services","Property, development, construction and e-commerce solutions."],
+          ["Commitment to quality","Attention to detail and dependable professional service."],
+        ].map(([title, description]) => <article key={title} data-reveal="" className="meer-value-card"><div className="meer-rule"/><h3>{title}</h3><p>{description}</p></article>)}</div>
       </section>
-
-      <section
-        id="contact"
-        className="scroll-mt-28 bg-[#f5f3ee] px-6 py-20 text-center"
-      >
-        <h2 className="text-3xl font-bold md:text-5xl">
-          Let's Build Your Future Together
-        </h2>
-
-        <p className="mt-5 text-lg text-gray-600">
-          Connect with our team for real estate, construction
-          and business service inquiries.
-        </p>
-
-        <a
-          href="tel:+92515426606"
-          className="mt-8 inline-block rounded-sm bg-[#d4af37] px-8 py-4 font-bold text-black"
-        >
-          Call Now: +92 51 5426606
-        </a>
-      </section>
-
-      <Footer />
-
+      <section id="contact" className="meer-cta" data-reveal=""><div className="meer-container meer-cta-inner"><div><h2>Let&apos;s build your future together.</h2><p>Speak with our team about your property, construction or business requirements.</p></div><div className="meer-actions"><a href="tel:+92515426606" className="meer-button meer-button-outline">Call office</a><Link href="/contact" className="meer-button meer-button-gold">Contact Us <span aria-hidden="true">↗</span></Link></div></div></section>
     </main>
-  );
+    <Footer />
+  </div>;
 }
