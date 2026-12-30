@@ -10,13 +10,13 @@ export function Tribute() {
         <div>
           <p className="font-bold tracking-widest text-[#87601b]">IN LOVING MEMORY</p>
           <h2 className="mt-4 font-serif text-3xl font-medium md:text-5xl">Sardar Haji Meer Khan Dasti Baloch (Late)</h2>
-          <p className="mt-4 text-lg text-[#87601b]">Son of Sardar Gashna Khan Dasti Baloch</p>
-          <p className="mt-6 text-lg leading-relaxed text-gray-700">Remembering a life of leadership, dignity and legacy. A respected tribal leader, landowner, and political and social figure of Dera Ghazi Khan Division, his life remains a source of inspiration for his family.</p>
+          <p className="mt-4 text-lg text-[#87601b]">Son of Sardar Gaahna Khan Dasti Baloch</p>
+          <p className="mt-6 text-lg leading-relaxed text-gray-700">Remembering a life of leadership, dignity and legacy. A respected tribal leader, landlord, and political and social figure of Dera Ghazi Khan Division, his life remains a source of inspiration for his family.</p>
           <h3 className="mt-7 text-xl font-bold">Leadership & Social Recognition</h3>
           <ul className="mt-4 space-y-2 text-gray-700">
             <li>Former Chairman, Union Council Kala</li>
             <li>Chief of the Dasti Tribe, Dera Ghazi Khan Division</li>
-            <li>Landowner</li>
+            <li>Landlord</li>
             <li>Nambardar Moza Shero Dasti</li>
             <li>Political & Social Figure</li>
           </ul>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { projects } from "./project-data";
 import { useEffect, useRef, useState } from "react";
 
 export default function CinematicHero() {
@@ -36,14 +37,14 @@ export default function CinematicHero() {
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} src="/hero-video.mp4" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/45 to-black/5" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-black/70 to-transparent" />
-      <div className="mx-auto w-full max-w-7xl">
+      <div className="meer-hero-layout mx-auto w-full max-w-7xl">
         <div className="meer-hero-copy max-w-4xl">
           <div className="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[.18em] text-[#f1d18b] md:text-sm">
             <span className="h-px w-9 bg-[#d4af37]" /> ISLAMABAD & RAWALPINDI
           </div>
-          <h1 className="text-pretty text-4xl font-semibold leading-[1.09] tracking-tight sm:text-5xl md:text-7xl">
+          <h1 className="text-pretty text-4xl font-normal leading-[1.09] tracking-tight sm:text-5xl md:text-7xl">
             Building Your Future.
-            <span className="mt-2 block font-serif font-normal text-[#efca78]">Creating Lasting Value.</span>
+            <span className="mt-2 block font-normal text-[#efca78]">Creating Lasting Value.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-100 md:text-xl">
             Real estate, construction, development and business solutions, focused on your plans for tomorrow.
@@ -53,16 +54,16 @@ export default function CinematicHero() {
             <Link href="/contact" className="inline-flex items-center rounded-sm border border-white/80 bg-black/20 px-6 py-3 font-semibold transition hover:bg-white hover:text-black">Talk to Our Team</Link>
           </div>
         </div>
+        <form className="meer-property-finder" action="/contact#inquiry" method="get">
+          <div className="meer-rule"/><h2>What are you looking for?</h2>
+          <label htmlFor="finder-intent">I want to</label>
+          <select id="finder-intent" name="intent"><option>Buy property</option><option>Rent property</option><option>Sell property</option></select>
+          <label htmlFor="finder-area">Area</label>
+          <select id="finder-area" name="area"><option>All areas</option>{projects.filter(p=>!p.restricted).map(p=><option key={p.slug}>{p.name}</option>)}</select>
+          <button className="meer-button meer-button-gold" type="submit">Find options <span aria-hidden="true">→</span></button>
+        </form>
       </div>
-      <div className="absolute inset-x-0 bottom-0 border-t border-white/15">
-        <div className="mx-auto flex max-w-7xl items-center justify-start gap-4 px-6 py-2">
-          
-          <button type="button" onClick={toggleVideo} aria-label={playing ? "Pause background video" : "Play background video"}
-            className="flex items-center gap-2 rounded-full border border-white/40 bg-black/30 px-4 py-2 text-sm font-medium hover:bg-white hover:text-black">
-            <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span><span>{playing ? "Pause video" : "Play video"}</span>
-          </button>
-        </div>
-      </div>
+      <button type="button" onClick={toggleVideo} aria-label={playing ? "Pause background video" : "Play background video"} title={playing ? "Pause video" : "Play video"} className="meer-video-toggle">{playing ? "Ⅱ" : "▶"}</button>
     </section>
   );
 }

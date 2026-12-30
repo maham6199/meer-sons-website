@@ -19,17 +19,12 @@ const menu = [
 ];
 export function Header() {
   return <>
-    <div className="meer-topbar"><div className="meer-container meer-topbar-inner">
-      <a href="tel:+92515426606">+92 51 5426606</a>
-      <span className="meer-top-location">Bahria Town Phase 7, Rawalpindi</span>
-      <SocialLinks compact />
-    </div></div>
     <header className="meer-header">
       <div className="meer-container meer-header-inner">
         <Link href="/" className="meer-brand" aria-label="Meer Sons Group of Companies home">
           <Image src="/logo-light.webp" alt="Meer Sons Group of Companies" width={720} height={453} className="meer-logo" priority />
         </Link>
-        <SiteNavigation menu={menu} services={serviceLinks} projectLinks={projects.filter(p => !p.restricted).map(p => ({href: "/projects/" + p.slug, label: p.name, position:p.position}))} />
+        <SiteNavigation menu={menu} services={serviceLinks} projectLinks={projects.map(p => ({href: "/projects/" + p.slug, label: p.name, image:p.image}))} />
       </div>
     </header>
   </>;
@@ -39,7 +34,7 @@ export function Footer() {
     <div className="meer-container meer-footer-grid">
       <div><Link href="/"><Image src="/logo.jpg" alt="Meer Sons Group" width={1448} height={1086} className="meer-footer-logo" /></Link>
         <p className="meer-footer-description">Real estate, construction, development and e-commerce solutions.</p>
-        <SocialLinks />
+        <SocialLinks compact />
       </div>
       <div><h3>Quick Links</h3><div className="meer-footer-links">{menu.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</div></div>
       <div><h3>Our Services</h3><div className="meer-footer-links">{serviceLinks.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}</div></div>
@@ -47,7 +42,7 @@ export function Footer() {
         <div className="meer-footer-phone"><a href="tel:+92515426606">051-5426606</a><a href="tel:+923333339707">0333 3339707</a><a href="tel:+923334004449">0333 4004449</a><a href="tel:+923452519696">0345 2519696</a></div>
       </div>
     </div>
-    <div className="meer-container meer-footer-visual-reference">Architectural, service and office imagery is provided for visual reference; it is not verified photography of named projects, staff or premises.</div>
+    <div className="meer-container meer-footer-visual-reference">Project photographs are client-provided references. Other architectural, service and office imagery is illustrative. Independent verification of project details and documents is recommended.</div>
     <div className="meer-container meer-footer-bottom">© 2026 Meer Sons Group of Companies Pvt. Ltd. All Rights Reserved.</div>
   </footer>;
 }

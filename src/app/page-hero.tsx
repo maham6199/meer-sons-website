@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
+import ProjectPhoto from "./project-photo";
 import { visuals, type VisualKey } from "./page-visuals";
 
-export default function PageHero({ title, heading, intro, visual, location, projectPosition, parent }: {
-  title: string; heading: string; intro: string; visual: VisualKey; location?: string; projectPosition?: string; parent?: { href: string; label: string };
+export default function PageHero({ title, heading, intro, visual, location, projectImage, projectSlug, parent }: {
+  title: string; heading: string; intro: string; visual: VisualKey; location?: string; projectImage?: string; projectSlug?: string; parent?: { href: string; label: string };
 }) {
   return (
     <section className="meer-page-hero">
@@ -15,8 +16,8 @@ export default function PageHero({ title, heading, intro, visual, location, proj
           {location && <p className="meer-location">{location}</p>}
           <p className="meer-page-intro">{intro}</p>
         </div>
-        <figure className="meer-page-hero-image">
-          {projectPosition ? <div role="img" aria-label="Illustrative architecture, not an actual project photograph" className="meer-project-hero-sprite" style={{backgroundImage:"url('/project-visuals.png')", backgroundSize:"300% auto",backgroundPosition:projectPosition}} /> :
+        <figure className={projectImage && projectSlug ? "meer-page-hero-image meer-project-detail-figure" : "meer-page-hero-image"}>
+          {projectImage && projectSlug ? <ProjectPhoto slug={projectSlug} name={title} fallback={projectImage} variant="hero" /> : projectImage ? <Image src={projectImage} alt={title + " — client-provided project image"} fill unoptimized sizes="(max-width:767px) 100vw, 52vw" priority className="meer-client-project-photo" /> :
            <Image src={visuals[visual]} alt="Illustrative image representing the subject of this page" width={512} height={340} sizes="(max-width: 767px) 100vw, 52vw" priority className="meer-cover" />}
         </figure>
       </div>

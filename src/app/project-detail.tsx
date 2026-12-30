@@ -3,85 +3,34 @@ import Link from "next/link";
 import { Header, Footer } from "./site-chrome";
 import type { Project } from "./project-data";
 
+const tabs = [["overview","Overview"],["approval","Approval"],["types","Types & Sizes"],["highlights","Highlights"],["rates","Rates & Plans"],["faqs","FAQs"]];
+
 export default function ProjectDetail({ project }: { project: Project }) {
-  return (
-    <div className="meer-page">
-      <Header />
-      <PageHero title={project.name} heading={project.name} intro={project.description} location={project.location} visual={project.restricted ? "blog" : "development"} projectPosition={project.restricted ? undefined : project.position} parent={{href:"/projects",label:"Projects"}} />
-      <main className="meer-project-detail-main mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <article className="min-w-0 space-y-10">
-          <section data-reveal="">
-            <h2 className="text-3xl font-bold">Project Overview</h2>
-            <p className="mt-4 text-lg leading-relaxed text-gray-700">{project.description}</p>
-            <dl className="mt-6 grid gap-5 rounded-lg bg-[#f7f6f2] p-6 sm:grid-cols-2">
-              <div><dt className="text-sm font-bold text-[#916b15]">Developer / Project Information</dt><dd className="mt-2 leading-relaxed">{project.developer}</dd></div>
-              <div><dt className="text-sm font-bold text-[#916b15]">Location & Accessibility</dt><dd className="mt-2 leading-relaxed">{project.access}</dd></div>
-            </dl>
-          </section>
-          <section id="approval">
-            <h2 className="text-3xl font-bold">NOC & Approval Status</h2>
-            <p className="mt-4 border-l-4 border-[#d4af37] bg-[#f7f6f2] p-5 leading-relaxed">{project.status}</p>
-            <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-[#916b15]">
-              <a href={project.source} target="_blank" rel="noopener noreferrer" className="underline">Verification reference</a>
-              {project.projectSource !== project.source && <a href={project.projectSource} target="_blank" rel="noopener noreferrer" className="underline">{project.restricted ? "Earlier regulatory notice" : "Project information"}</a>}
-            </div>
-            <p className="mt-3 text-xs text-gray-600">Research reviewed 19 December 2026. Confirm the latest documents directly before a transaction.</p>
-          </section>
-          {!project.restricted && (
-            <>
-              <section data-reveal="">
-                <h2 className="text-3xl font-bold">Property Types & Sizes</h2>
-                <p className="mt-4 leading-relaxed text-gray-700">{project.sizeInfo}</p>
-              </section>
-              <section data-reveal="">
-                <h2 className="text-3xl font-bold">Project Highlights</h2>
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {project.features.map(feature => <li key={feature} className="rounded border border-[#d4af37]/25 bg-[#f7f6f2] p-4 font-medium">{feature}</li>)}
-                </ul>
-              </section>
-              <section data-reveal="">
-                <h2 className="text-3xl font-bold">Market Rates & Payment Plans</h2>
-                <p className="mt-4 leading-relaxed text-gray-700">{project.market}</p>
-                <div className="mt-4 flex flex-col gap-2">
-                  {project.priceSources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#916b15] underline">{source.label}</a>)}
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-gray-600">Payment plans, availability, fees and transaction conditions must be checked for the individual property. Published examples may change or expire.</p>
-              </section>
-              <section data-reveal="">
-                <h2 className="text-3xl font-bold">Frequently Asked Questions</h2>
-                {[
-                  ["What assistance does Meer Sons provide?", "Meer Sons provides real estate consultation and property sale, purchase and rental services. Project information is not a claim of ownership, development or authorized dealership."],
-                  ["Are the prices confirmed offers?", "No. Public market examples are informational. Confirm the exact property, availability and quotation separately."],
-                  ["How can I verify a property?", "Request the latest relevant approval documents, approved layout, title or allotment records, and transfer details from the developer and competent authority."]
-                ].map(([question, answer]) => (
-                  <details key={question} className="mt-4 rounded border border-gray-200 p-5">
-                    <summary className="cursor-pointer font-bold">{question}</summary>
-                    <p className="mt-3 leading-relaxed text-gray-600">{answer}</p>
-                  </details>
-                ))}
-              </section>
-            </>
-          )}
+  return <div className="meer-page">
+    <Header />
+    <main>
+      <PageHero title={project.name} heading={project.name} intro={project.description} location={project.location} visual="development" projectImage={project.image} projectSlug={project.slug} parent={{href:"/projects",label:"Projects"}} />
+      <div className="meer-project-facts"><div className="meer-container">
+        {[["Location",project.location],["Property types",project.types],["Developer",project.developer],["Sizes",project.sizes]].map(([label,value])=><div key={label}><small>{label}</small><strong>{value}</strong></div>)}
+      </div></div>
+      <nav className="meer-project-tabs" aria-label="Project sections"><div className="meer-container">{tabs.map(([id,label])=><a href={"#"+id} key={id}>{label}</a>)}</div></nav>
+      <div className="meer-container meer-project-detail-main meer-detail-grid">
+        <article className="meer-detail-content">
+          {project.restricted && <div className="meer-regulatory"><strong>Public information only</strong><p>Current final approval has not been independently verified. No bookings or sales are offered for this scheme on this website.</p></div>}
+          <section id="overview"><div className="meer-rule"/><h2>Project Overview</h2><p>{project.description}</p><div className="meer-detail-pair"><div><h3>Developer</h3><p>{project.developer}</p></div><div><h3>Location & Accessibility</h3><p>{project.access}</p></div></div></section>
+          <section id="approval"><h2>NOC & Approval Status</h2><div className="meer-regulatory"><p>{project.status}</p><p>{project.verification}</p></div><div className="meer-source-links"><a href={project.source} target="_blank" rel="noopener noreferrer">Verification reference ↗</a>{project.projectSource!==project.source && <a href={project.projectSource} target="_blank" rel="noopener noreferrer">{project.restricted ? "Earlier regulatory notice" : "Project information"} ↗</a>}</div></section>
+          <section id="types"><h2>Property Types & Sizes</h2><p>{project.propertyTypes}</p>{project.prices.length>0 && <ul className="meer-size-list">{project.prices.map(r=><li key={r.label}>{r.label}</li>)}</ul>}</section>
+          <section id="highlights"><h2>Project Highlights</h2><div className="meer-detail-pair">{project.features.map(f=><div key={f.label}><h3>{f.label}</h3><p>{f.text}</p></div>)}</div></section>
+          <section id="rates"><h2>Market Rates & Payment Plans</h2>{project.market && <p>{project.market}</p>}{project.prices.length>0 && <dl className="meer-price-list">{project.prices.map(r=><div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>}{project.payment && <p><strong>Payment Plan:</strong> {project.payment}</p>}<p className="meer-qualification">Indicative figures and plans supplied by the client are not independently verified or binding quotations. Confirm current availability, costs, approvals and terms directly before any transaction.{project.restricted && " No booking or sale is offered here."}</p></section>
+          <section id="faqs"><h2>Frequently Asked Questions</h2>{[
+            ["Are the prices confirmed offers?","No. The indicative figures are for information only; current prices and availability require confirmation."],
+            ["How do I verify approvals?","Request current NOC, approved layout, ownership or allotment documents and transfer details from the competent authority."],
+            ["What assistance does Meer Sons provide?",project.restricted ? "This page is informational only. Meer Sons does not offer bookings or sales for this scheme here." : "Meer Sons provides real estate consultation, sale, purchase and rental services. This page does not claim ownership or development of the project."]
+          ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
         </article>
-        <aside className="h-fit rounded-xl border border-[#d4af37]/30 bg-[#121110] p-7 text-white">
-          {project.restricted ? (
-            <>
-              <h2 className="text-2xl font-bold text-[#eac568]">Public Status Information</h2>
-              <p className="mt-4 leading-relaxed text-gray-300">No booking or sale is offered for this scheme on this website. Use the authority references to verify the current regulatory status.</p>
-              <Link href="/projects" className="mt-6 inline-block text-[#eac568] underline">Back to project information</Link>
-            </>
-          ) : (
-            <>
-              <h2 className="text-2xl font-bold">Property Consultation</h2>
-              <p className="mt-4 leading-relaxed text-gray-300">Discuss your requirements with Meer Sons. Confirm project and property-specific documents before proceeding.</p>
-              <a href="tel:+92515426606" className="mt-6 block rounded bg-[#d4af37] px-5 py-3 text-center font-bold text-black">Call Our Office</a>
-              <a href={"https://wa.me/923452519696?text=" + encodeURIComponent("Hello, I would like information about " + project.name + ".")} target="_blank" rel="noopener noreferrer" className="mt-3 block rounded border border-[#d4af37] px-5 py-3 text-center font-bold text-[#eac568]">WhatsApp Inquiry</a>
-              <Link href="/contact" className="mt-4 block text-center text-sm text-gray-300 underline">Contact Us</Link>
-            </>
-          )}
-        </aside>
-      </main>
-      <Footer />
-    </div>
-  );
+        <aside className="meer-detail-consultation"><div className="meer-rule"/><h2>{project.restricted ? "Public Status Information" : "Property Consultation"}</h2><p>{project.restricted ? "Verify current approval and documents with the relevant authority." : "Discuss your requirements with Meer Sons. Confirm project and property-specific documents before proceeding."}</p>{project.restricted ? <Link href="/projects" className="meer-button meer-button-outline">Back to projects</Link> : <><a href="tel:+92515426606" className="meer-button meer-button-gold">Call our office</a><a href={"https://wa.me/923452519696?text="+encodeURIComponent("Hello, I would like information about "+project.name+".")} target="_blank" rel="noopener noreferrer" className="meer-button meer-button-green">WhatsApp inquiry</a><Link href={"/contact?area="+encodeURIComponent(project.name)+"#inquiry"} className="meer-button meer-button-outline">Contact us</Link></>}</aside>
+      </div>
+    </main>
+    <Footer />
+  </div>;
 }

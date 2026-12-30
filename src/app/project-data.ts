@@ -1,149 +1,208 @@
 export const projects = [
   {
-    "slug": "diamond-residences",
-    "name": "Diamond Residences",
+    "slug": "diamond-excellency",
+    "name": "Diamond Excellency",
     "location": "Bahria Town Phase 7, Rawalpindi",
-    "description": "A residential development identified by its engineering consultant in Bahria Town Phase 7, Rawalpindi.",
-    "status": "The consultant's project record is not a building approval. Verify the building plan, relevant authority approvals and title documents independently.",
-    "position": "0% 0%",
+    "description": "Diamond Excellency is a premium residential apartment development by Waterfront Private Limited, spanning 45 kanals across seven towers with up to 15 floors.",
+    "access": "Street 8, adjacent to Bahria Town Phase 7, Islamabad–Rawalpindi.",
+    "developer": "Waterfront Private Limited",
+    "propertyTypes": "1, 2, 3 and 4-bedroom luxury apartments.",
+    "types": "Luxury apartments",
+    "sizes": "475–2,700 sq. ft.",
+    "image": "/projects/client-v2/diamond-excellency-card-393.webp",
+    "status": "Under development. Project-specific approvals and possession timelines require verification.",
+    "verification": "The consultant's project record is not a building approval. Verify the building plan, relevant authority approvals and title documents independently.",
     "source": "https://aceconsults.com/Projects/diamond-excellency/",
-    "restricted": false,
-    "developer": "The project consultant identifies the development as Diamond Residences. Confirm the developer and exact building before any transaction.",
-    "access": "Bahria Town Phase 7, near Bahria Expressway in the Rawalpindi-Islamabad region.",
-    "features": [
-      "Residential apartment enquiries",
-      "Building and unit documentation",
-      "Floor plan and handover information to be confirmed"
-    ],
-    "sizeInfo": "Unit sizes, floor plans and available inventory require confirmation for the exact building.",
     "projectSource": "https://aceconsults.com/Projects/diamond-excellency/",
-    "market": "An exact project-specific rate and payment plan have not been confirmed. Public pricing for similarly named developments must not be treated as an offer for this building.",
-    "priceSources": []
+    "restricted": false,
+    "features": [
+      {
+        "label": "Facilities",
+        "text": "Round-the-clock security, CCTV surveillance, gym, covered parking, high-speed elevators, landscaped gardens, indoor games and children's play area."
+      }
+    ],
+    "market": "",
+    "prices": [
+      {
+        "label": "1-Bed (475 sq. ft.)",
+        "value": "PKR 76–85 lakh"
+      },
+      {
+        "label": "2-Bed (920 sq. ft.)",
+        "value": "PKR 1.47–1.70 crore"
+      },
+      {
+        "label": "2-Bed Corner (985 sq. ft.)",
+        "value": "PKR 1.73 crore"
+      },
+      {
+        "label": "3-Bed (1,190 sq. ft.)",
+        "value": "PKR 1.90 crore"
+      },
+      {
+        "label": "4-Bed (2,700 sq. ft.)",
+        "value": "PKR 4.30 crore"
+      }
+    ],
+    "payment": "Advertised flexible installments with a 30% down payment under applicable plans."
   },
   {
     "slug": "faisal-hills",
     "name": "Faisal Hills",
     "location": "Main GT Road, near Taxila",
-    "description": "A planned residential and commercial community near the Margalla Hills, developed by FaisalTown Group.",
-    "status": "The developer describes the society as RDA-approved. Check the latest RDA record and approved layout for the exact block, extension and plot; this page does not certify individual properties.",
-    "position": "50% 0%",
+    "description": "Faisal Hills is a master-planned residential and commercial housing society developed by Faisal Town Group, near the scenic Margalla Hills.",
+    "access": "Main GT Road (N-5), near Taxila, District Rawalpindi, with connectivity to Islamabad Sector B-17 and the M-1 Motorway.",
+    "developer": "Faisal Town Group",
+    "propertyTypes": "Residential plots from 5 marla to 2 kanal, commercial plots, villas and apartments.",
+    "types": "Residential & commercial",
+    "sizes": "5 marla–2 kanal",
+    "image": "/projects/client-v2/faisal-hills-card-393.webp",
+    "status": "Marketed as RDA-approved. Approval coverage should be verified for the specific block and plot.",
+    "verification": "The developer describes the society as RDA-approved. Check the latest RDA record and approved layout for the exact block, extension and plot; this page does not certify individual properties.",
     "source": "https://rda.gop.pk/ahs/",
-    "restricted": false,
-    "developer": "FaisalTown Group",
-    "access": "Main GT Road near Taxila, with links towards B-17, Margalla Avenue and the M-1 Motorway.",
-    "features": [
-      "Blocks A, B, C and Executive Block",
-      "Residential and commercial zones",
-      "Planned wide roads and landscaped open spaces",
-      "Commercial and recreational facilities",
-      "School and community facilities described by the developer"
-    ],
-    "sizeInfo": "The developer describes residential plots from 5 marla to 1 kanal in Block C. Other plot sizes and availability depend on the block.",
     "projectSource": "https://faisaltowngroup.com/faisalhills/",
-    "market": "Public asking-price examples on 3 December 2026: a 5-marla Block C plot was advertised at PKR 55 lakh and a 5-marla Block B plot at PKR 65 lakh. These are third-party listings, not Meer Sons inventory or binding quotations.",
-    "priceSources": [
+    "restricted": false,
+    "features": [
       {
-        "label": "Block C listing (3 December 2026)",
-        "url": "https://www.zameen.com/Property/faisal_hills_faisal_hills_-_block_c_5_marla_plot_for_sale-55056851-12657-2.html"
+        "label": "Blocks",
+        "text": "Executive, A, B, B-Extension, C, D and Prime Block."
       },
       {
-        "label": "Block B listing (3 December 2026)",
-        "url": "https://www.zameen.com/Property/faisal_hills_faisal_hills_-_block_b_5_marla_plot_for_sale-55056852-12656-2.html"
+        "label": "Facilities",
+        "text": "Gated security, wide roads, parks, mosques, educational institutions, sports facilities and commercial centers."
+      },
+      {
+        "label": "Key Developments",
+        "text": "Faisal Jewel, Hill Walk, Faisal Hills Arc and Roots International School & College."
       }
-    ]
+    ],
+    "market": "The indicative average price of a 5-marla residential plot is PKR 59.27 lakh.",
+    "prices": [],
+    "payment": ""
   },
   {
     "slug": "faisal-town-phase-2",
     "name": "Faisal Town Phase 2",
-    "location": "Rawalpindi region",
-    "description": "Public regulatory information about Faisal Town Phase II. This website does not offer bookings or promote sales for the scheme.",
-    "status": "The Rawalpindi Development Authority issued notices concerning the scheme and its advertising on 30 October 2023 and 16 February 2024. As of the research review on 19 December 2026, a current final approval for the relevant scheme and blocks had not been independently verified. This page is informational only.",
-    "position": "100% 0%",
-    "source": "https://rda.gop.pk/wp-content/uploads/2024/02/160224.pdf",
-    "restricted": true,
+    "location": "Near Thalian Interchange",
+    "description": "Faisal Town Phase 2 is a large-scale residential and commercial development by Faisal Town Group, designed as a modern planned community.",
+    "access": "Near Thalian Interchange, M-2 Motorway, Chakri Road and Islamabad International Airport.",
     "developer": "Faisal Town Group",
-    "access": "Rawalpindi district; see the relevant authority record for the exact land and boundaries.",
-    "features": [],
-    "sizeInfo": "",
+    "propertyTypes": "Residential plots from 5.56 marla to 2 kanal and planned commercial properties.",
+    "types": "Residential & commercial",
+    "sizes": "5.56 marla–2 kanal",
+    "image": "/projects/client-v2/faisal-town-phase-2-card-393.webp",
+    "status": "Official NOC approval needs to be confirmed.",
+    "verification": "The Rawalpindi Development Authority issued notices concerning the scheme and its advertising on 30 October 2023 and 16 February 2024. As of the research review on 19 December 2026, a current final approval for the relevant scheme and blocks had not been independently verified. This page is informational only.",
+    "source": "https://rda.gop.pk/wp-content/uploads/2024/02/160224.pdf",
     "projectSource": "https://rda.gop.pk/wp-content/uploads/2023/10/301023.pdf",
-    "market": "",
-    "priceSources": []
+    "restricted": true,
+    "features": [
+      {
+        "label": "Project Area",
+        "text": "Approximately 40 million square meters, according to the developer."
+      },
+      {
+        "label": "Key Developments",
+        "text": "Overseas Enclave, Central Business District, Education City, Sports City and Lake District."
+      },
+      {
+        "label": "Planned Facilities",
+        "text": "Landscaped parks, educational institutions, healthcare facilities, underground electricity, sports complexes and commercial areas."
+      }
+    ],
+    "market": "PKR 39.95 lakh to PKR 2.49 crore under the advertised November 2026 installment schedule.",
+    "prices": [],
+    "payment": "Advertised 42 monthly installments or a 15% lump-sum discount on applicable plans."
   },
   {
     "slug": "multi-gardens-b17",
     "name": "Multi Gardens B-17",
-    "location": "Zone 2, Islamabad",
-    "description": "An Islamabad residential and commercial area associated with the Multi Professional Cooperative Housing Society.",
-    "status": "CDA lists Multi Gardens Phase-I with an NOC issued on 30 January 2008 and a layout plan approved on 10 March 2022. Its record also lists a show-cause notice dated 17 November 2025 and a final show-cause notice dated 10 July 2026. Confirm the current status and specific plot.",
-    "position": "0% 100%",
-    "source": "https://www.cda.gov.pk/public/housing-schemes/multi-gardens-phase-i",
-    "restricted": false,
+    "location": "Sector B-17, Islamabad",
+    "description": "Multi Gardens B-17 is a residential and commercial housing development by the Multi Professional Cooperative Housing Society (MPCHS), located in Islamabad's Zone II and adjoining areas.",
+    "access": "Sector B-17, along Main GT Road, with connectivity to Margalla Avenue and the M-1 Motorway.",
     "developer": "Multi Professional Cooperative Housing Society (MPCHS)",
-    "access": "Sector B-17, Zone 2, Islamabad, on the GT Road corridor.",
-    "features": [
-      "Residential and commercial property areas",
-      "Multiple blocks and plot categories",
-      "Access to the GT Road corridor",
-      "Local community and commercial infrastructure"
-    ],
-    "sizeInfo": "Public resale listings include 5-marla and 1-kanal-class properties. Exact dimensions, possession and transfer conditions vary by block and plot.",
+    "propertyTypes": "Residential plots from 5 marla to 2 kanal, commercial properties, houses and apartments.",
+    "types": "Residential & commercial",
+    "sizes": "5 marla–2 kanal",
+    "image": "/projects/client-v2/multi-gardens-b17-card-393.webp",
+    "status": "CDA issued the Phase I NOC on January 30, 2008. Block-specific approvals and outstanding regulatory matters require verification.",
+    "verification": "CDA lists Multi Gardens Phase-I with an NOC issued on 30 January 2008 and a layout plan approved on 10 March 2022. Its record also lists a show-cause notice dated 17 November 2025 and a final show-cause notice dated 10 July 2026. Confirm the current status and specific plot.",
+    "source": "https://www.cda.gov.pk/public/housing-schemes/multi-gardens-phase-i",
     "projectSource": "https://mpchs.org/",
-    "market": "Examples observed in public listings on 19 December 2026: 5-marla Block G asking prices included PKR 58 lakh and PKR 85 lakh. They are advertised amounts, not completed sales, guaranteed availability or Meer Sons quotations.",
-    "priceSources": [
+    "restricted": false,
+    "features": [
       {
-        "label": "Public Block G listings",
-        "url": "https://www.zameen.com/Plots/5marla-sale/Islamabad_B_17_MPCHS___Multi_Gardens_MPCHS___Block_G-12711.html"
+        "label": "Blocks",
+        "text": "A, B, C, C-1, D, E, F and G, including extensions."
+      },
+      {
+        "label": "Facilities",
+        "text": "Parks, lake, walking tracks, mosques, schools, commercial centers, banks and recreational spaces."
       }
-    ]
+    ],
+    "market": "The indicative average price of a 5-marla residential plot in B-17 is PKR 90.57 lakh.",
+    "prices": [],
+    "payment": ""
   },
   {
     "slug": "bahria-town",
-    "name": "Bahria Town",
-    "location": "Islamabad & Rawalpindi",
-    "description": "A collection of residential and commercial communities across the Rawalpindi-Islamabad region.",
-    "status": "CDA records differentiate individual phases: Phase VII is listed as NOC not issued, while Phase VII-E is listed as NOC issued on 20 March 2015. Approval in one phase must not be used to imply approval in another. The exact phase and relevant authority must be checked.",
-    "position": "50% 100%",
+    "name": "Bahria Town Islamabad–Rawalpindi",
+    "location": "Islamabad–Rawalpindi",
+    "description": "Bahria Town Islamabad–Rawalpindi is a master-planned residential and commercial development offering modern infrastructure, secure communities and a premium living environment.",
+    "access": "Along GT Road and Bahria Expressway in Rawalpindi, with Bahria Enclave located near Chak Shahzad, Islamabad.",
+    "developer": "Bahria Town",
+    "propertyTypes": "Residential and commercial plots, luxury houses, villas and apartments.",
+    "types": "Residential & commercial",
+    "sizes": "Varies by phase",
+    "image": "/projects/client-v2/bahria-town-card-393.webp",
+    "status": "Regulatory approvals vary by phase and extension.",
+    "verification": "CDA records differentiate individual phases: Phase VII is listed as NOC not issued, while Phase VII-E is listed as NOC issued on 20 March 2015. Approval in one phase must not be used to imply approval in another. The exact phase and relevant authority must be checked.",
     "source": "https://www.cda.gov.pk/public/housing-schemes",
-    "restricted": false,
-    "developer": "Bahria Town (Pvt.) Ltd.",
-    "access": "Multiple locations, including the GT Road and Bahria Expressway corridor. Access varies by phase.",
-    "features": [
-      "Residential plots and houses",
-      "Commercial properties",
-      "Phase-specific neighbourhood amenities",
-      "Property transfer and document checks"
-    ],
-    "sizeInfo": "Property sizes and categories differ by phase, sector and type. Identify the exact property before seeking a quotation.",
     "projectSource": "https://www.cda.gov.pk/public/housing-schemes/bahria-town-phase-vii",
-    "market": "Rates and payment arrangements depend on the phase, block, size, possession and transfer status. A project-wide price cannot be quoted before the exact location and property are identified.",
-    "priceSources": []
+    "restricted": false,
+    "features": [
+      {
+        "label": "Key Developments",
+        "text": "Bahria Town Phases 1–8, Phase 8 Extension, Bahria Enclave and Safari Valley."
+      },
+      {
+        "label": "Facilities",
+        "text": "24/7 security, underground electrification, wide roads, landscaped parks, schools, hospitals, shopping centers, mosques and recreational facilities."
+      }
+    ],
+    "market": "The indicative average price of a 5-marla residential plot in Bahria Town Phase 8, Rawalpindi, is PKR 65.61 lakh.",
+    "prices": [],
+    "payment": ""
   },
   {
     "slug": "dha",
-    "name": "DHA Islamabad-Rawalpindi",
-    "location": "Islamabad & Rawalpindi",
-    "description": "Residential and commercial property areas across the phases of Defence Housing Authority Islamabad-Rawalpindi.",
-    "status": "Check the applicable phase, sector, allotment, title, transfer status and relevant development approvals directly with DHA and the relevant authority. No individual plot is certified by this website.",
-    "position": "100% 100%",
+    "name": "DHA Islamabad–Rawalpindi",
+    "location": "Islamabad–Rawalpindi",
+    "description": "Defence Housing Authority Islamabad–Rawalpindi (DHAI-R) is a well-planned residential and commercial housing development offering modern infrastructure and secure living communities.",
+    "access": "Along GT Road, Islamabad Expressway and DHA Expressway, depending on the phase.",
+    "developer": "Defence Housing Authority Islamabad–Rawalpindi (DHAI-R)",
+    "propertyTypes": "Residential and commercial plots, luxury houses, villas and apartments.",
+    "types": "Residential & commercial",
+    "sizes": "Varies by phase",
+    "image": "/projects/client-v2/dha-card-393.webp",
+    "status": "Established and developing sectors, with possession and facilities varying by phase.",
+    "verification": "Check the applicable phase, sector, allotment, title, transfer status and relevant development approvals directly with DHA and the relevant authority. No individual plot is certified by this website.",
     "source": "https://dhai-r.com.pk/phase-list/",
-    "restricted": false,
-    "developer": "Defence Housing Authority Islamabad-Rawalpindi",
-    "access": "The location varies by phase. DHA Phase II is situated between GT Road and Islamabad Highway.",
-    "features": [
-      "Residential and commercial areas",
-      "Phase-specific community facilities",
-      "Property transfer and documentation enquiries",
-      "Established urban sectors in Phase II"
-    ],
-    "sizeInfo": "Plots, houses and commercial units vary by phase and sector. Confirm exact size and transfer conditions with the relevant authority.",
     "projectSource": "https://dhai-r.com.pk/phase-list/phase-ii/",
-    "market": "A public asking-price example dated 3 December 2026: PKR 3.5 crore for a 1-kanal plot in DHA Phase II, Sector D. It is a third-party advertised amount, not a live Meer Sons offer or confirmed transaction value.",
-    "priceSources": [
+    "restricted": false,
+    "features": [
       {
-        "label": "DHA Phase II listing (3 December 2026)",
-        "url": "https://www.zameen.com/Property/dha_defence_phase_2_dha_phase_2_-_sector_d_prime_investment_opportunity_dha_phase_2_islamabad_sector_d_one_kanal_plot_at_cheapest_price-55056421-3199-2.html"
+        "label": "Key Developments",
+        "text": "DHA Phases I–VI and DHA Valley."
+      },
+      {
+        "label": "Facilities",
+        "text": "Security services, landscaped parks, mosques, educational institutions, healthcare centers, commercial areas and sports facilities."
       }
-    ]
+    ],
+    "market": "The indicative average price of a 5-marla residential plot in DHA Defence, Islamabad, is PKR 81.96 lakh.",
+    "prices": [],
+    "payment": ""
   }
 ];
 

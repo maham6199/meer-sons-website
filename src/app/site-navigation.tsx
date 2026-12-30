@@ -3,9 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { ContactButtons } from "./social-links";
 import { visualFor, visuals } from "./page-visuals";
 
-type Item = { href: string; label: string; position?: string };
+type Item = { href: string; label: string; image?: string };
 export default function SiteNavigation({ menu, services, projectLinks }: { menu: Item[]; services: Item[]; projectLinks: Item[] }) {
   const pathname = usePathname();
   const [desktop, setDesktop] = useState<string | null>(null);
@@ -19,6 +20,14 @@ export default function SiteNavigation({ menu, services, projectLinks }: { menu:
     document.addEventListener("keydown", key);
     return () => { document.removeEventListener("pointerdown", pointer); document.removeEventListener("keydown", key); };
   }, []);
+  useEffect(() => {
+    if (!mobile) return;
+    document.body.classList.add("meer-menu-open");
+    const media = window.matchMedia("(min-width: 1101px)");
+    function resize() { if (media.matches) setMobile(false); }
+    media.addEventListener("change", resize);
+    return () => { document.body.classList.remove("meer-menu-open"); media.removeEventListener("change", resize); };
+  }, [mobile]);
   function items(item: Item) {
     if (item.href === "/services") return services;
     if (item.href === "/projects") return projectLinks;
@@ -42,8 +51,7 @@ export default function SiteNavigation({ menu, services, projectLinks }: { menu:
                 <div className="meer-dropdown-heading"><span>{item.label}</span><Link href={item.href} onClick={close}>View all <span aria-hidden="true">→</span></Link></div>
                 <div className="meer-dropdown-grid">
                   {children.map(child => <Link key={child.href} href={child.href} onClick={close} className="meer-dropdown-card" aria-current={pathname === child.href ? "page" : undefined}>
-                    {child.position ? <span aria-hidden="true" className="meer-dropdown-sprite" style={{backgroundImage:"url('/project-visuals.png')",backgroundSize:"300% 200%",backgroundPosition:child.position}} /> :
-                    <Image src={visuals[visualFor(child.href)]} alt="" width={72} height={54} className="meer-dropdown-thumb" />}
+                    <Image src={child.image ?? visuals[visualFor(child.href)]} alt="" width={72} height={54} unoptimized={!!child.image} className="meer-dropdown-thumb" />
                     <span>{child.label}</span><span aria-hidden="true" className="meer-dropdown-arrow">↗</span>
                   </Link>)}
                 </div>
@@ -53,13 +61,13 @@ export default function SiteNavigation({ menu, services, projectLinks }: { menu:
         })}
         <Link href="/contact" onClick={close} className="meer-button meer-button-gold meer-nav-cta">Contact Us <span aria-hidden="true">↗</span></Link>
       </nav>
-      <button type="button" className="meer-mobile-toggle" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} aria-controls="meer-mobile-nav" onClick={() => setMobile(!mobile)}><span>{mobile ? "×" : "☰"}</span> Menu</button>
+      <button type="button" className="meer-mobile-toggle" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile} aria-controls="meer-mobile-nav" onClick={() => setMobile(!mobile)}><span>{mobile ? "×" : "☰"}</span> {mobile ? "Close" : "Menu"}</button>
       {mobile && <nav id="meer-mobile-nav" aria-label="Mobile navigation" className="meer-mobile-nav">
-        {menu.map(item => {
+        {menu.filter(item=>item.href!=="/real-estate" && item.href!=="/e-commerce").map(item => {
           const children = items(item);
-          return children.length ? <details key={item.href}><summary>{item.label}</summary><div className="meer-mobile-submenu"><Link href={item.href} onClick={close}>View All</Link>{children.map(child => <Link key={child.href} href={child.href} onClick={close}>{child.label}</Link>)}</div></details> : <Link key={item.href} href={item.href} onClick={close}>{item.label}</Link>;
+          return children.length ? <details key={item.href}><summary>{item.label}<span aria-hidden="true">⌄</span></summary><div className="meer-mobile-submenu"><Link href={item.href} onClick={close}>View All</Link>{children.map(child => <Link key={child.href} href={child.href} onClick={close}>{child.label}</Link>)}</div></details> : <Link key={item.href} href={item.href} onClick={close}>{item.label}<span aria-hidden="true">→</span></Link>;
         })}
-        <Link href="/contact" onClick={close} className="meer-button meer-button-gold">Contact Us</Link>
+        <Link href="/contact" onClick={close}>Contact Us <span aria-hidden="true">→</span></Link><ContactButtons />
       </nav>}
     </div>
   );

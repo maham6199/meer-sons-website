@@ -1,47 +1,33 @@
-import PageHero from "../page-hero";
-import { SocialLinks } from "../social-links";
-
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Header, Footer } from "../site-chrome";
-import InquiryForm from "./inquiry-form";
+import { SocialLinks } from "../social-links";
+import PageHero from "../page-hero";
+import ContactRequestForm from "./contact-request-form";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Contact Us | Meer Sons Group of Companies",
-  description: "Contact Meer Sons Group in Bahria Town Phase 7, Rawalpindi, for property, construction and business inquiries."
+  description: "Get in touch with Meer Sons Group of Companies in Bahria Town Phase 7 for property, construction, development and business inquiries.",
+  alternates: { canonical: "/contact" },
 };
-
+const phones = [
+  { label: "Office", display: "051-5426606", href: "tel:+92515426606" },
+  { label: "Mobile", display: "0333 3339707", href: "tel:+923333339707" },
+  { label: "Mobile", display: "0333 4004449", href: "tel:+923334004449" },
+  { label: "Mobile", display: "0345 2519696", href: "tel:+923452519696" },
+];
 export default function ContactPage() {
-  return (
-    <div>
-      <Header />
-      <PageHero title={"Contact Us"} heading={"Contact Us"} intro={"Let us discuss your property and business requirements."} visual="contact" />
-      <main className="meer-contact-main mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-bold">Get in Touch</h2>
-          <p className="mt-6 font-bold text-[#916b15]">HEAD OFFICE</p>
-          <p className="mt-3 leading-relaxed text-gray-600">
-            Office No. 13, 1st Floor, Plaza No. 6, Bahria Expressway,
-            Wallayat Complex, Phase 7, Bahria Town, Rawalpindi/Islamabad, Pakistan.
-          </p>
-          
-          <h3 className="mt-8 text-xl font-bold">Follow Us</h3>
-        <div className="mt-4"><SocialLinks /></div>
-        <h3 className="mt-8 text-xl font-bold">Contact Numbers</h3>
-          <div className="mt-5 flex flex-col gap-3 text-lg">
-            <a href="tel:+92515426606">Office: 051-5426606</a>
-            <a href="tel:+923333339707">0333 3339707</a>
-            <a href="tel:+923334004449">0333 4004449</a>
-            <a href="tel:+923452519696">0345 2519696</a>
-          </div>
-          <a href="https://wa.me/923452519696" target="_blank" rel="noopener noreferrer" className="mt-7 inline-block bg-[#15803d] px-7 py-4 font-bold text-white">
-            Chat on WhatsApp
-          </a>
-        </div>
-        <div className="border border-[#e0d2b5] bg-[#f7f1e4] p-6 shadow-sm md:p-8">
-          <h2 className="mb-7 text-3xl font-bold">Send an Inquiry</h2>
-          <InquiryForm />
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
+  return <div className="meer-page"><Header/><main>
+    <PageHero title="Contact Us" heading="Contact Us" intro="Connect with our team for property, construction, development and business inquiries." visual="contact"/>
+    <section className="meer-container meer-content-section meer-contact-layout">
+      <article className="meer-contact-channel">
+        <div className="meer-rule"/><h2 className="meer-serif-heading">Get in Touch</h2>
+        <h3>Our head office</h3><address>Office No. 13, 1st Floor, Plaza No. 6, Wallayat Complex, Bahria Expressway, Phase 7, Bahria Town, Rawalpindi/Islamabad, Pakistan.</address>
+        <h3>Call us directly</h3><div className="meer-contact-phone-list">{phones.map(phone=><a key={phone.href} href={phone.href}><span>{phone.label}</span><strong>{phone.display}</strong></a>)}</div>
+        <a href="https://wa.me/923452519696" target="_blank" rel="noopener noreferrer" className="meer-button meer-button-green">Chat on WhatsApp ↗</a>
+        <h3>Follow us</h3><SocialLinks/>
+      </article>
+      <div className="meer-contact-form-card" id="inquiry"><div className="meer-rule"/><h2>Send an Inquiry</h2><p>Tell us what you are looking for and connect with our team.</p><Suspense fallback={<p>Loading inquiry form…</p>}><ContactRequestForm/></Suspense></div>
+    </section>
+  </main><Footer/></div>;
 }

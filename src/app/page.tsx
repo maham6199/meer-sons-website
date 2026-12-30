@@ -24,10 +24,10 @@ export default function Home() {
         </div>
       </section>
       <ProjectCards />
-      <section className="meer-container meer-section">
+      <section className="meer-services-section"><div className="meer-container meer-section">
         <div className="meer-section-heading" data-reveal=""><div><div className="meer-rule" /><h2>Our expertise</h2><p>Integrated solutions for property, development and business requirements.</p></div><Link href="/services" className="meer-inline-link">View all services <span aria-hidden="true">↗</span></Link></div>
         <ServiceGallery />
-      </section>
+      </div></section>
       <section className="meer-about-section">
         <div className="meer-container meer-about-grid" data-reveal="">
           <div className="meer-brand-video">
